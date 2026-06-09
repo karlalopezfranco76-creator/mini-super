@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Súper La Placita - App</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .phone-container {
+            width: 360px;
+            height: 640px;
+            background-color: #ffffff;
+            border: 8px solid #222;
+            border-radius: 30px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Encabezado con Verde de Confianza */
+        .header {
+            background-color: #2E7D32; 
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .screen {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: none; 
+        }
+
+        .active {
+            display: block; 
+        }
+
+        /* Sección de Bienvenida */
+        .welcome-section {
+            margin-bottom: 15px;
+        }
+
+        .welcome-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin: 0;
+        }
+
+        .welcome-subtitle {
+            font-size: 13px;
+            color: #666;
+            margin: 2px 0 0 0;
+        }
+
+        /* Banner Naranja de Ofertas */
+        .banner {
+            background-color: #EF6C00; 
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Botón Verde Principal */
+        .btn {
+            background-color: #2E7D32;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Botón Naranja Secundario */
+        .btn-orange {
+            background-color: #EF6C00;
+        }
+
+        textarea {
+            width: 93%;
+            height: 110px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 14px;
+            resize: none;
+            outline: none;
+        }
+
+        /* Caja de puntos con Amarillo Cálido */
+        .points-box {
+            background-color: #FBC02D;
+            color: #333;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .box {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background-color: #fafafa;
+            font-size: 14px;
+        }
+
+        .nav-bar {
+            height: 60px;
+            background-color: #fff;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            font-size: 11px;
+            color: #757575;
+            cursor: pointer;
+            text-align: center;
+            flex: 1;
+        }
+
+        .nav-item.selected {
+            color: #2E7D32;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        <div class="header">Mini Súper La Placita</div>
+
+        <!-- PANTALLA 1: INICIO -->
+        <div id="inicio" class="screen active">
+            <!-- NUEVA BIENVENIDA -->
+            <div class="welcome-section">
+                <p class="welcome-title">¡Hola, vecino! 👋</p>
+                <p class="welcome-subtitle">Qué bueno tenerte de vuelta por aquí.</p>
+            </div>
+
+            <div class="banner">
+                ¡Calidad que abraza tu hogar! 🏡✨<br>
+                <small style="font-weight:normal;">Verdura fresca y pan recién horneado hoy.</small>
+            </div>
+            
+            <div class="points-box">
+                ⭐ ¡Tienes 120 Puntos La Placita!<br>
+                <small style="font-weight:normal; font-size:12px;">Estás muy cerca de tu próxima recompensa.</small>
+            </div>
+
+            <h3>Promos Destacadas</h3>
+            <div class="box">🍏 20% de descuento en el pasillo de frutería.</div>
+            <button class="btn" onclick="changeScreen('pedido', 1)">📝 Hacer Pedido Express</button>
+        </div>
+
+        <!-- PANTALLA 2: PEDIDO EXPRESS -->
+        <div id="pedido" class="screen">
+            <h3>Lista de Mandado Express</h3>
+            <p style="font-size:13px; color:#666;">Escribe tu lista de compras como si fuera tu libreta:</p>
+            <textarea id="listaTexto" placeholder="Ej: 1kg de jitomate, un kilo de huevo, 2 litros de leche Lala..."></textarea>
+            
+            <p style="font-size:13px; color:#666; margin-top:15px;">O si prefieres, toma una foto de tu lista en papel:</p>
+            <input type="file" accept="image/*" style="margin-bottom: 15px;">
+            
+            <button class="btn btn-orange" onclick="procesarPedido()">Confirmar Lista</button>
+        </div>
+
+        <!-- PANTALLA 3: CARRITO -->
+        <div id="carrito" class="screen">
+            <h3>Confirmación de Pedido</h3>
+            <div class="box">
+                <strong>Tu Lista Enviada:</strong>
+                <p id="resumenLista" style="font-style: italic; color:#555;">Tu carrito está vacío actualmente.</p>
+            </div>
+            
+            <h4>Método de entrega:</h4>
+            <label><input type="radio" name="entrega" checked> Servicio a domicilio (Ubicación GPS)</label><br>
+            <label><input type="radio" name="entrega"> Recoger en tienda (Pick-up)</label>
+            
+            <h4>Método de pago:</h4>
+            <select style="width:100%; padding:8px; border-radius:5px; border:1px solid #ccc;">
+                <option>Efectivo al recibir</option>
+                <option>Tarjeta con terminal física (en casa)</option>
+                <option>Transferencia bancaria directa</option>
+            </select>
+
+            <button class="btn" onclick="enviarPedido()">Enviar a la Tienda</button>
+        </div>
+
+        <!-- PANTALLA 4: PERFIL -->
+        <div id="perfil" class="screen">
+            <h3>Mi Perfil de Cliente</h3>
+            <div class="box" style="border-left: 5px solid #2E7D32;">
+                <strong>Historial Reciente:</strong>
+                <p style="font-size:13px; color:#666; margin: 5px 0;">Pedido #108 - Surtido el 30/05/2026</p>
+                <button class="btn btn-orange" style="padding:5px; font-size:12px; width:auto; margin-top:5px;">Repetir este mandado</button>
+            </div>
+        </div>
+
+        <!-- Menú inferior -->
+        <div class="nav-bar">
+            <div id="nav-0" class="nav-item selected" onclick="changeScreen('inicio', 0)">🏠<br>Inicio</div>
+            <div id="nav-1" class="nav-item" onclick="changeScreen('pedido', 1)">📝<br>Pedido</div>
+            <div id="nav-2" class="nav-item" onclick="changeScreen('carrito', 2)">🛒<br>Carrito</div>
+            <div id="nav-3" class="nav-item" onclick="changeScreen('perfil', 3)">👤<br>Perfil</div>
+        </div>
+    </div>
+
+    <script>
+        function changeScreen(screenId, navIndex) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('selected'));
+            document.getElementById('nav-' + navIndex).classList.add('selected');
+        }
+
+        function procesarPedido() {
+            const texto = document.getElementById('listaTexto').value;
+            if(texto.trim() === "") {
+                document.getElementById('resumenLista').innerText = "Lista cargada mediante fotografía de libreta.";
+            } else {
+                document.getElementById('resumenLista').innerText = '"' + texto + '"';
+            }
+            changeScreen('carrito', 2);
+        }
+
+        function enviarPedido() {
+            alert("¡Pedido recibido! Los encargados de La Placita están surtiendo tu mandado justo ahora.");
+            document.getElementById('listaTexto').value = "";
+            document.getElementById('resumenLista').innerText = "Tu carrito está vacío actualmente.";
+            changeScreen('inicio', 0);
+        }
+    </script>
+</body>
+</html>
